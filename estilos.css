@@ -1,0 +1,68 @@
+/* UNDERTALE - historia interactiva | estilos.css */
+@font-face{font-family:"Determination Mono";src:local("Determination Mono"),url("fuentes/DeterminationMono.woff2") format("woff2");font-display:swap}
+:root{--negro:#000;--blanco:#fff;--rojo:#f00;--amarillo:#ff0;--naranja:#ff7f27;
+ --corazon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 8' shape-rendering='crispEdges'%3E%3Cpath fill='red' d='M1 0h2v1H1zM6 0h2v1H6zM0 1h4v1H0zM5 1h4v1H5zM0 2h9v2H0zM1 4h7v1H1zM2 5h5v1H2zM3 6h3v1H3zM4 7h1v1H4z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--negro);color:var(--blanco);
+ font-family:"Determination Mono","Pixelify Sans","Courier New",monospace;image-rendering:pixelated;
+ cursor:var(--corazon) 13 12,auto}
+a,a:hover{cursor:var(--corazon) 13 12,pointer}
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px)}
+
+/* ---------- ESCENARIOS (fondos animados de píxeles) ---------- */
+.escenario{position:fixed;inset:0;z-index:0;overflow:hidden;
+ background:linear-gradient(var(--c1),var(--c2));animation:cambio .8s steps(8)}
+.escenario.otro{animation:cambio2 .8s steps(8)}
+@keyframes cambio{from{opacity:.1}to{opacity:1}}
+@keyframes cambio2{from{opacity:.1}to{opacity:1}}
+.luz{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,var(--luz),transparent 70%);
+ animation:pulso var(--pulso,5s) steps(6) infinite alternate}
+@keyframes pulso{from{opacity:.25}to{opacity:1}}
+.escenario::before,.escenario::after{content:"";position:absolute;top:0;left:0;width:4px;height:4px;
+ --a:5vw 10vh var(--p),22vw 55vh var(--p),38vw 25vh var(--p),47vw 80vh var(--p),61vw 40vh var(--p),
+     73vw 90vh var(--p),84vw 15vh var(--p),93vw 65vh var(--p),12vw 75vh var(--p),55vw 5vh var(--p);
+ --b:5vw -90vh var(--p),22vw -45vh var(--p),38vw -75vh var(--p),47vw -20vh var(--p),61vw -60vh var(--p),
+     73vw -10vh var(--p),84vw -85vh var(--p),93vw -35vh var(--p),12vw -25vh var(--p),55vw -95vh var(--p);
+ box-shadow:var(--a),var(--b);animation:caer var(--vel,12s) steps(60) infinite;animation-direction:var(--dir,normal)}
+.escenario::after{width:6px;height:6px;margin-left:3vw;opacity:.55;animation-duration:calc(var(--vel,12s)*1.7)}
+@keyframes caer{to{transform:translateY(100vh)}}
+
+.escenario[data-esc=caida]{--c1:#0a0600;--c2:#4a3500;--p:#ffd800;--luz:rgba(255,216,0,.35);--vel:14s}
+.escenario[data-esc=ruinas]{--c1:#120a1c;--c2:#3b2358;--p:#e0402a;--luz:rgba(150,80,200,.35);--vel:16s}
+.escenario[data-esc=snowdin]{--c1:#06122b;--c2:#24467f;--p:#fff;--luz:rgba(160,210,255,.3);--vel:10s}
+.escenario[data-esc=waterfall]{--c1:#01030f;--c2:#06265a;--p:#27e1ff;--luz:rgba(0,200,255,.3);--vel:12s;--pulso:3s}
+.escenario[data-esc=hotland]{--c1:#1a0300;--c2:#8a2200;--p:#ffa000;--luz:rgba(255,90,0,.5);--vel:9s;--dir:reverse;--pulso:2s}
+.escenario[data-esc=mettaton]{--c1:#12001c;--c2:#5a0a4a;--p:#ff3cac;--luz:rgba(255,60,170,.45);--vel:7s;--dir:reverse;--pulso:1s}
+.escenario[data-esc=castillo]{--c1:#0f0f16;--c2:#3a3a4a;--p:#ffd700;--luz:rgba(255,215,0,.22);--vel:20s}
+.escenario[data-esc=omega]{--c1:#000d00;--c2:#2a0010;--p:#f04;--luz:rgba(255,0,60,.35);--vel:6s;--dir:reverse;--pulso:.6s}
+.escenario[data-esc=libertad]{--c1:#050b1f;--c2:#3b5a9a;--p:#fff;--luz:rgba(255,220,150,.4);--vel:18s;--dir:reverse}
+.escenario[data-esc=pacifista]{--c1:#021a14;--c2:#0a5a3c;--p:#7dff7a;--luz:rgba(255,230,120,.4);--vel:12s;--dir:reverse}
+.escenario[data-esc=genocida]{--c1:#000;--c2:#3a0000;--p:#f00;--luz:rgba(255,0,0,.45);--vel:5s;--pulso:.3s}
+
+/* ---------- HISTORIA ---------- */
+main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:6vh 20px}
+.nodo{background:var(--negro);border:6px solid var(--blanco);padding:24px;
+ box-shadow:0 0 0 6px var(--negro);animation:entra .5s steps(5)}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{margin:0 0 20px;font-weight:700;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;
+ text-transform:uppercase;letter-spacing:.06em;color:var(--blanco)}
+p{margin:0 0 16px;font-weight:400;font-size:clamp(1.1rem,3vw,1.4rem);line-height:1.5;color:var(--blanco)}
+p strong{font-weight:700}
+.pantalla{display:block;width:100%;aspect-ratio:16/9;margin:0 0 20px;border:4px solid var(--blanco);
+ background:var(--negro);object-fit:cover;image-rendering:pixelated}
+.stats{width:100%;margin:0 0 20px;border-collapse:collapse;border:4px solid var(--blanco);font-size:1.15rem}
+.stats td{padding:8px 12px;border:2px solid var(--blanco);color:var(--blanco)}
+
+/* ---------- OPCIONES (enlaces como botones del menú de batalla) ---------- */
+.opciones{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+a.opcion{position:relative;display:block;padding:10px 14px 10px 48px;background:var(--negro);
+ border:4px solid var(--naranja);color:var(--blanco);text-decoration:none;font-size:clamp(1.05rem,3vw,1.3rem);
+ text-transform:uppercase;letter-spacing:.04em}
+a.opcion:hover,a.opcion:focus-visible{border-color:var(--amarillo);color:var(--amarillo);outline:none}
+a.opcion:hover::before,a.opcion:focus-visible::before{content:"";position:absolute;left:14px;top:50%;
+ width:21px;height:19px;margin-top:-10px;background:var(--corazon) center/100% 100% no-repeat;
+ animation:late .5s steps(2) infinite alternate}
+@keyframes late{to{transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
